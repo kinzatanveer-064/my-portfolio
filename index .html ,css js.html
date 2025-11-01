@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinza Tanveer | Personal Portfolio</title>
+  <style>
+    :root {
+      --primary-color: #6a0dad; /* Purple */
+      --secondary-color: #b0b0b0; /* Grey */
+      --bg-color: #ffffff;
+      --text-color: #333;
+      --dark-bg: #121212;
+      --dark-text: #eaeaea;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      scroll-behavior: smooth;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    nav a:hover {
+      color: #f0e6ff;
+      transform: scale(1.1);
+    }
+
+    section {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    h1, h2 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    /* About Section */
+    #about img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary-color);
+      margin-bottom: 1rem;
+      transition: transform 0.3s;
+    }
+
+    #about img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Skills */
+    #skills ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    #skills li {
+      background: var(--secondary-color);
+      color: white;
+      margin: 0.5rem auto;
+      padding: 0.8rem;
+      width: 60%;
+      border-radius: 8px;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    #skills li:hover {
+      background: var(--primary-color);
+      transform: translateY(-5px);
+    }
+
+    /* Projects */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .project-card {
+      background: #f7f7f7;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 14px rgba(0,0,0,0.2);
+    }
+
+    .project-card h3 {
+      color: var(--primary-color);
+      margin-bottom: 0.8rem;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    #contact {
+      background: linear-gradient(120deg, var(--primary-color) 40%, var(--secondary-color) 100%);
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem;
+      border-top-left-radius: 80px;
+      border-top-right-radius: 80px;
+    }
+
+    #contact h2 {
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      margin: 0 auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    input, textarea {
+      padding: 0.8rem;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    input:focus, textarea:focus {
+      border: 2px solid var(--primary-color);
+    }
+
+    button {
+      background: white;
+      color: var(--primary-color);
+      font-weight: bold;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    button:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    /* Dark mode */
+    .dark-mode {
+      background-color: var(--dark-bg);
+      color: var(--dark-text);
+    }
+
+    .dark-mode header {
+      background: linear-gradient(135deg, #4b0082, #888);
+    }
+
+    .toggle-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    .toggle-btn:hover {
+      transform: rotate(20deg) scale(1.1);
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      #skills li {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#about"><b>About</b></a>
+      <a href="#skills"><b>Skills</b></a>
+      <a href="#projects"><b>Projects</b></a>
+      <a href="#contact"><b>Contact</b></a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h1><b>Kinza Tanveer</b></h1>
+    <img src="https://i.imgur.com/8Km9tLL.jpg" alt="Profile Picture">
+    <p>Hello! I’m Kinza Tanveer, a passionate web developer skilled in modern web technologies. I create responsive and dynamic websites that blend creativity with functionality.</p>
+  </section>
+
+  <section id="skills">
+    <h2><b>My Skills</b></h2>
+    <ul>
+      <li>HTML5 & CSS3</li>
+      <li>JavaScript (ES6+)</li>
+      <li>Bootstrap & Tailwind CSS</li>
+      <li>Responsive Web Design</li>
+      <li>Version Control (GitHub)</li>
+      <li>UI/UX Design Principles</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2><b>Projects</b></h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3><b>Big Data Analytics</b></h3>
+        <p>Analysis and visualization of massive datasets to derive meaningful insights for decision-making.</p>
+      </div>
+      <div class="project-card">
+        <h3><b>Artificial Intelligence (AI)</b></h3>
+        <p>Developed intelligent systems that simulate human-like decision-making using AI algorithms.</p>
+      </div>
+      <div class="project-card">
+        <h3><b>Machine Learning (ML)</b></h3>
+        <p>Implemented predictive models and learning systems to improve performance with experience.</p>
+      </div>
+      <div class="project-card">
+        <h3><b>Natural Language Processing (NLP)</b></h3>
+        <p>Created text-processing systems to understand and generate human language automatically.</p>
+      </div>
+      <div class="project-card">
+        <h3><b>Digital Image Processing</b></h3>
+        <p>Built applications to process and enhance digital images using advanced algorithms.</p>
+      </div>
+      <div class="project-card">
+        <h3><b>Internet of Things (IoT)</b></h3>
+        <p>Integrated IoT devices to collect and exchange real-time data for smart automation.</p>
+      </div>
+      <div class="project-card">
+        <h3><b>Cloud Computing</b></h3>
+        <p>Developed scalable cloud-based solutions to store, process, and manage data securely.</p>
+      </div>
+      <div class="project-card">
+        <h3><b>Computer Vision</b></h3>
+        <p>Designed visual recognition systems capable of identifying and tracking objects in real time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2><b>Contact Me</b></h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <button class="toggle-btn" onclick="toggleMode()">🌙</button>
+
+  <footer>
+    © 2025 Kinza Tanveer | All Rights Reserved.
+  </footer>
+
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+</body>
+</html>
